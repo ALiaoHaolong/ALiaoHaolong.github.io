@@ -1,6 +1,12 @@
 // noinspection SpellCheckingInspection
 
 import { defineTeekConfig } from "vitepress-theme-teek/config";
+import { createRequire } from 'module'
+
+// 导入 Teek 版本号
+const require = createRequire(import.meta.url)
+const teekPkg = require('vitepress-theme-teek/package.json')
+const version = teekPkg.version
 
 // Teek 完整配置：
 // https://github.com/Kele-Bingtang/vitepress-theme-teek/blob/main/packages/config/types.ts
@@ -336,7 +342,7 @@ export const teekConfig = defineTeekConfig({
           <img src="https://img.shields.io/badge/vitepress-v1.6.4-mediumpurple?logo=vitepress" alt="VitePress">
         </a>
         <a title="Teek" target="_blank" href="https://vp.teek.top/">
-          <img src="https://img.shields.io/badge/teek-v1.6.0-cornflowerblue" alt="Teek">
+          <img src="https://img.shields.io/badge/teek-v${version}-cornflowerblue" alt="Teek">
         </a>
         <a title="VitePress I18n" target="_blank" href="https://vitepress-i18n.cdget.com/">
           <img src="https://img.shields.io/badge/vitepress--i18n-v1.3.5-palevioletred" alt="VitePress I18n">
