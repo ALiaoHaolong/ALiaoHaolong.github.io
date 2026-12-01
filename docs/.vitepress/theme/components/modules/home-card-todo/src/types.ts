@@ -1,6 +1,19 @@
-export type TodoData = TodoItem[];
+export interface TodoData {
+  /**
+   * 标题
+   */
+  title: string,
+  /**
+   * 空待办事项描述
+   */
+  emptyDescription: string,
+  /**
+   * 待办事项列表
+   */
+  todo: TodoItem[],
+}
 
-interface TodoItem {
+export interface TodoItem {
   /**
    * 待办事项
    */

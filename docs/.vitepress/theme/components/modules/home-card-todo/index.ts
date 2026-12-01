@@ -5,5 +5,8 @@ export * from "./src/types";
 export { HomeCardTodo as LhlHomeCardTodo };
 export default HomeCardTodo;
 
-export type { TodoData as LhlTodoData } from "./src/types";
+export type {
+    TodoData as LhlTodoData,
+    TodoItem as LhlTodoItem
+} from "./src/types";
 export * from "./src/instance";
