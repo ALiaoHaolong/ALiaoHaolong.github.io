@@ -21,6 +21,7 @@ const vitePressOptions: UserConfig = {
     logo: '/favicon.jpg',
     nav: [
       { text: '首页', link: '/' },
+      { text: '建站', link: '/blog' },
       {
         text: '统计',
         items: [
