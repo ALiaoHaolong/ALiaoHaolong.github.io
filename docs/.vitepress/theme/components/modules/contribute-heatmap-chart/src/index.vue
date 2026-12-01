@@ -53,7 +53,7 @@ const fetchCommits = async () => {
     // 获取保存的数据
     const data: CommitsData = JSON.parse(cached);
     // 缓存有效期：1 小时
-    if (Date.now() - data.timestamp > 60 * 60 * 1000) {
+    if (Date.now() - data.timestamp < 60 * 60 * 1000) {
       // 使用缓存数据
       commits.value = data;
       return;
