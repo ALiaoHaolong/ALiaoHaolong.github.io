@@ -224,16 +224,23 @@ const fetchWeather = async () => {
     // 检查缓存
     const cached = localStorage.getItem(WEATHER_DATA_STORAGE_KEY); // 获取缓存
     if (cached) { // 如果缓存存在
-      // 获取保存的数据
-      const data: WeatherData = JSON.parse(cached);
-      // 如果上次请求在 15 分钟内，则直接使用缓存数据
-      if (Date.now() - new Date(data.current.time).getTime() < 15 * 60 * 1000) {
-        weatherData.value = data;
-        // 返回
-        isLoading.value = false;
-        // 释放锁
-        isFetching.value = false;
-        return;
+      try {
+        // 获取保存的数据
+        const data: WeatherData = JSON.parse(cached);
+        // 如果上次请求在 15 分钟内，则直接使用缓存数据
+        if (Date.now() - new Date(data.current.time).getTime() < 15 * 60 * 1000) {
+          weatherData.value = data;
+          // 返回
+          isLoading.value = false;
+          // 释放锁
+          isFetching.value = false;
+          return;
+        }
+      } catch (err) {
+        // 解析缓存数据失败，忽略缓存
+        console.warn(WEATHER_DATA_STORAGE_KEY + " 解析失败");
+        // 重置
+        localStorage.removeItem(WEATHER_DATA_STORAGE_KEY);
       }
     }
 
