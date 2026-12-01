@@ -187,7 +187,7 @@ export const teekConfig = defineTeekConfig({
   },
   // 首页文章列表的分页组件配置
   page: {
-    pageSize: 10, // 每页显示条目数
+    pageSize: 15, // 每页显示条目数
     // total: 0, // 总条目数，勿配置
     // pageCount: 0, // 总页数，与 total 二选一，勿配置
     pagerCount: 6, // 设置最大页码按钮数。页码按钮的数量，当总页数超过该值时会折叠
