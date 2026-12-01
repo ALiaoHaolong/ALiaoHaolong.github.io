@@ -1,4 +1,9 @@
+import { todo } from "@/icons";
 import type { TodoData } from "./types";
+
+export const title = todo + "画大饼";
+
+export const emptyDescription = "大饼吃撑了 QAQ";
 
 export const todoData: TodoData = [
   {

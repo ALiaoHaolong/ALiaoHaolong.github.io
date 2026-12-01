@@ -4,7 +4,7 @@
     v-model="pageNum"
     :page-size="tagConfig.limit"
     :total="tagConfig.total"
-    :title="todo + '画大饼'"
+    :title=title
     :autoPage="tagConfig.autoPage"
     :pageSpeed="tagConfig.pageSpeed"
   >
@@ -16,7 +16,7 @@
         </a>
       </TransitionGroup>
 
-      <div v-else>大饼吃撑了 QAQ</div>
+      <div v-else>{{ emptyDescription }}</div>
     </template>
   </TkPageCard>
 </template>
@@ -24,9 +24,8 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { TkPageCard } from "vitepress-theme-teek";
-import { todo } from "@/icons";
 import { TodoData } from "./types";
-import { todoData } from "./data";
+import { title, emptyDescription, todoData } from "./data";
 
 // 由于 TransitionGroup 中有多个元素，需要配合 TransitionGroup 的 style 和 a 的 ref :key :style 联合修正淡出动画异常
 // 参考：https://github.com/Kele-Bingtang/vitepress-theme-teek/blob/main/packages/components/theme/home-card-category/src/index.vue
