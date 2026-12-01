@@ -238,7 +238,7 @@ const fetchWeather = async () => {
         }
       } catch (err) {
         // 解析缓存数据失败，忽略缓存
-        console.warn(WEATHER_DATA_STORAGE_KEY + " 解析失败");
+        console.warn(WEATHER_DATA_STORAGE_KEY + " 解析失败.\n", err);
         // 重置
         localStorage.removeItem(WEATHER_DATA_STORAGE_KEY);
       }
@@ -257,7 +257,7 @@ const fetchWeather = async () => {
       isLoading.value = false;
     } catch (err) {
       // In case an error occurs, for example a URL parameter is not correctly specified, a JSON error object is returned with an HTTP 400 status code.
-      console.error(err);
+      console.error(WEATHER_DATA_STORAGE_KEY + " 请求失败.\n", err);
       // 返回
       isError.value = true;
     } finally {
