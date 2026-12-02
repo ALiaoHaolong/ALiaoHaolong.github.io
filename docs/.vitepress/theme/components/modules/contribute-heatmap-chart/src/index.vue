@@ -46,33 +46,75 @@ const commits = ref<CommitsData>({
   data: [],
 });
 
-const fetchCommits = async () => {
-  // 检查缓存
-  const cached = localStorage.getItem(COMMIT_RECORD_DATA_STORAGE_KEY); // 获取缓存
-  if (cached) { // 如果缓存存在
-    // 获取保存的数据
-    const data: CommitsData = JSON.parse(cached);
-    // 缓存有效期：1 小时
-    if (Date.now() - data.timestamp < 60 * 60 * 1000) {
-      // 使用缓存数据
-      commits.value = data;
-      return;
+const getCachedStatus = () => {
+  // 获取缓存
+  const cached = localStorage.getItem(COMMIT_RECORD_DATA_STORAGE_KEY);
+  // 如果缓存存在
+  if (cached) {
+    try {
+      // 获取保存的数据
+      const data: CommitsData = JSON.parse(cached);
+      // 缓存有效期：1 小时
+      if (Date.now() - data.timestamp < 60 * 60 * 1000) {
+        // 检查缓存数据是否有效
+        if (Array.isArray(data.data)) {
+          // 缓存有效
+          return { status: "valid", data };
+        }
+        // 缓存数据无效
+        // noinspection ExceptionCaughtLocallyJS
+        throw new Error("缓存数据无效");
+      }
+      // 缓存过期
+      return { status: "expired", data };
+    } catch (err) {
+      // 解析缓存数据失败，忽略缓存
+      console.warn(COMMIT_RECORD_DATA_STORAGE_KEY + " 解析失败.\n", err);
+      // 重置
+      localStorage.removeItem(COMMIT_RECORD_DATA_STORAGE_KEY);
+      // 缓存无效视同缓存不存在
     }
+  }
+  // 缓存不存在
+  return { status: "missing", data: { timestamp: 0, data: [] } };
+}
+
+const fetchCommits = async () => {
+  // 检查缓存状态
+  const cachedStatus = getCachedStatus();
+
+  // 如果缓存存在，使用缓存数据
+  if (cachedStatus.status === "valid") {
+    commits.value = cachedStatus.data;
+    return;
   }
 
   // 缓存不存在或已过期，请求数据
   try {
     const url = `https://api.github.com/repos/ALiaoHaolong/ALiaoHaolong.github.io/stats/commit_activity`;
     const response = await fetch(url);
+
+    // Github API 限流
+    if (response.status === 403 || response.status === 429) {
+      // 如果存在过期缓存数据，使用过期缓存数据替代
+      if (cachedStatus.status === "expired") {
+        commits.value = cachedStatus.data;
+        return;
+      }
+      // 如果不存在过期缓存数据，视为请求失败
+      // noinspection ExceptionCaughtLocallyJS
+      throw new Error("Github API 限流");
+    }
+
     const result: CommitsItem[] = await response.json();
 
     // 更新数据并存入缓存
     commits.value = { timestamp: Date.now(), data: result };
     localStorage.setItem(COMMIT_RECORD_DATA_STORAGE_KEY, JSON.stringify(commits.value));
   } catch (err) {
+    console.error(COMMIT_RECORD_DATA_STORAGE_KEY + " 请求失败.\n", err);
     // 考虑到网络因素，允许忽略提交数据
     commits.value = { timestamp: 0, data: [] };
-    console.error(err);
   }
 };
 
